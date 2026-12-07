@@ -40,7 +40,7 @@ print("R2:", r2_score(y_test, p1))
 
 a=range(1,6)
 x_plot = x.sort_values("displacement")
-plt.scatter(x, y)
+plt.scatter(x, y, color="gray")                      # <-- CHANGED: gray dots so the curves stand out
 plt.plot(x_plot, m1.predict(x_plot), label="Linear")
 # 5. Polynomial Regression
 for d in range(2, 6):
@@ -58,12 +58,13 @@ for d in range(2, 6):
     print("MSE:", mean_squared_error(y_test, p2))
     print("R2:", r2_score(y_test, p2))
 
-    plt.plot(x_plot, m2.predict(poly.transform(x_plot)), label=d)
+    x_plot1 = poly.transform(x_plot)                 # <-- CHANGED: split the nested line into 3 steps
+    y_plot = m2.predict(x_plot1)                     # <-- CHANGED
+    plt.plot(x_plot, y_plot, label=d)                # <-- CHANGED
 plt.xlabel("Displacement")
 plt.ylabel("MPG")
 plt.legend()
 plt.show()
 
 plt.bar(a, mse)
-
 plt.show()
