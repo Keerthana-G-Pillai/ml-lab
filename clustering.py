@@ -31,6 +31,10 @@ plt.show()
 
 k=5
 m2=AgglomerativeClustering(n_clusters=k,linkage='ward')
-p2=m1.fit_predict(x_scaled)
+p2=m2.fit_predict(x_scaled)
 plt.scatter(x_scaled[:,0],x_scaled[:,1],c=p2)
 
+from scipy.cluster.hierarchy import dendrogram, linkage
+
+dendrogram(linkage(x_scaled, method='ward'))
+plt.show()
